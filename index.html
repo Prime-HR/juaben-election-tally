@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Juaben Branch Elections — Tally App</title>
+<style>
+  :root{--green:#0a7d3c;--green-d:#075c2c;--red:#d21034;--gold:#f5b301;--ink:#1a1a1a;--muted:#cfe3d6}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#fff;
+    background:linear-gradient(135deg,var(--green-d),var(--green) 45%,#0a8f44)}
+  .card{max-width:520px;width:100%;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18);
+    border-radius:18px;padding:34px;text-align:center;backdrop-filter:blur(2px)}
+  .emb{width:74px;height:74px;margin:0 auto 14px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+  h1{margin:0 0 4px;font-size:24px}
+  .tag{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+  p{color:var(--muted);font-size:15px;line-height:1.5;margin:14px 0 22px}
+  .stripe{height:6px;border-radius:6px;margin:18px auto;width:160px;
+    background:linear-gradient(90deg,var(--red) 0 33.3%,#fff 33.3% 66.6%,var(--green) 66.6%)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:14px 18px;border-radius:10px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;border:none;margin:7px 0}
+  .btn.dl{background:var(--gold);color:#3a2e00}
+  .btn.open{background:#fff;color:var(--green-d)}
+  .small{font-size:12.5px;color:rgba(255,255,255,.8);margin-top:16px}
+  .small a{color:#fff}
+  #status{font-size:13px;color:#fff;background:rgba(255,255,255,.14);border-radius:8px;padding:9px 12px;margin-bottom:6px;display:none}
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="emb" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="d"><path d="M6 40 A26 26 0 0 1 58 40 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 Z"/></clipPath></defs><path d="M32 13 V5" stroke="#fff" stroke-width="2"/><path d="M32 1 L33 3.3 L35.4 3.3 L33.5 4.9 L34.2 7.2 L32 5.8 L29.8 7.2 L30.5 4.9 L28.6 3.3 L31 3.3 Z" fill="#fff"/><g clip-path="url(#d)"><rect x="5" y="10" width="13.5" height="42" fill="#0a7d3c"/><rect x="18.5" y="10" width="13.5" height="42" fill="#fff"/><rect x="32" y="10" width="13.5" height="42" fill="#d21034"/><rect x="45.5" y="10" width="13.5" height="42" fill="#fff"/></g><path d="M6 40 A26 26 0 0 1 58 40 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 Z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M32 40 V54 q0 4 -5 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div class="tag">NDC · Juaben Constituency</div>
+    <h1>Branch Elections Tally App</h1>
+    <div class="stripe"></div>
+    <div id="status">⬇ Your download is starting… if it doesn't, use the button below.</div>
+    <p>This app counts the branch election results sent in by WhatsApp and shows the winners. Your download should begin automatically.</p>
+    <a class="btn dl" id="dlBtn" href="tally.html" download="Juaben Election Tally.html">⬇ Download the App</a>
+    <a class="btn open" href="tally.html">▶ Open &amp; Use Online Instead</a>
+    <div class="small">Tip: open the downloaded file in any browser (Chrome recommended). It works offline and saves results on the device you use.</div>
+  </div>
+<script>
+  // Force the download as soon as the page opens, with the button as a reliable backup.
+  window.addEventListener('load',function(){
+    try{
+      var s=document.getElementById('status'); if(s) s.style.display='block';
+      var a=document.createElement('a');
+      a.href='tally.html';
+      a.download='Juaben Election Tally.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }catch(e){}
+  });
+</script>
+</body>
+</html>

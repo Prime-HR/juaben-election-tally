@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Juaben Branch Elections — Results Tally</title>
+<style>
+  :root{--green:#0a7d3c;--green-d:#075c2c;--red:#d21034;--gold:#f5b301;--ink:#1a1a1a;
+        --bg:#f4f6f5;--card:#fff;--line:#e3e7e5;--muted:#6b7a72;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header.top{background:#fff;border:0;border-bottom:4px solid;border-image:linear-gradient(90deg,var(--red),#fff,var(--green)) 1;
+    display:flex;align-items:center;justify-content:space-between;padding:10px 18px;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:8px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .emb{width:42px;height:42px}
+  .brand h1{font-size:15px;margin:0;line-height:1.15}.brand small{color:var(--muted);font-size:11px}
+  .tabbar{display:flex;gap:6px}
+  .tabbar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;color:var(--muted);font-size:13px}
+  .tabbar button.active{background:var(--green);color:#fff;border-color:var(--green)}
+  main{max-width:1080px;margin:0 auto;padding:20px}
+  h2.page{margin:0 0 3px;font-size:22px}.sub{color:var(--muted);margin:0 0 16px;font-size:13px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+  label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px;color:var(--ink)}
+  input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+  input:focus,select:focus{outline:2px solid var(--green);border-color:var(--green)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:200px}
+  .btn{background:var(--green);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
+  .btn:hover{background:var(--green-d)}.btn.red{background:var(--red)}.btn.red:hover{background:#a50c28}
+  .btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}.btn.gold{background:var(--gold);color:#3a2e00}
+  .btn.sm{padding:6px 11px;font-size:13px}
+  .link{background:none;border:none;color:var(--green);font-weight:700;cursor:pointer;font-size:13px}.link.red{color:var(--red)}
+  .stat{display:inline-block;text-align:center;min-width:120px;margin:0 8px 8px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+  .stat .n{font-size:26px;font-weight:800;color:var(--green-d)}.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .stat.red .n{color:var(--red)}
+  .prog{height:14px;background:#e9efea;border-radius:8px;overflow:hidden;margin:6px 0 14px}
+  .prog>i{display:block;height:100%;background:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line)}
+  th{background:#f7faf8;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+  .pos-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:#fcfdfc}
+  .pos-card h4{margin:0 0 8px;font-size:14px;color:var(--green-d)}
+  .cand-row{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .cand-row input.nm{flex:2}.cand-row input.vt{width:90px;flex:0 0 90px;text-align:center}
+  .win{background:#e6f4ec;color:var(--green-d);font-weight:800;padding:2px 8px;border-radius:20px;font-size:11px;white-space:nowrap}
+  .tie{background:#fff4d6;color:#7a5b00;font-weight:800;padding:2px 8px;border-radius:20px;font-size:11px}
+  .photo-prev{max-width:100%;max-height:230px;border-radius:8px;border:1px solid var(--line);margin-top:8px;display:none}
+  .pill{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}
+  .pill.done{background:#e6f4ec;color:var(--green-d)}.pill.pend{background:#fde8ec;color:#a50c28}
+  .areahdr{font-weight:800;color:var(--ink);margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;border-top:1px solid var(--line);padding-top:10px}
+  .note{background:#fff7e6;border:1px solid #f3dca0;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#7a5b00;margin-top:10px}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:28px 14px;z-index:50;overflow:auto}
+  .modal{background:#fff;border-radius:14px;max-width:680px;width:100%;padding:22px}
+  .tag{display:inline-block;background:#eef5f0;color:var(--green-d);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;margin:0 4px 4px 0}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  @media print{.top,.tabbar,.no-print{display:none!important}main{max-width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="emb"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="d"><path d="M6 40 A26 26 0 0 1 58 40 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 Z"/></clipPath></defs><path d="M32 13 V5" stroke="#1a1a1a" stroke-width="2"/><path d="M32 1 L33 3.3 L35.4 3.3 L33.5 4.9 L34.2 7.2 L32 5.8 L29.8 7.2 L30.5 4.9 L28.6 3.3 L31 3.3 Z" fill="#1a1a1a"/><g clip-path="url(#d)"><rect x="5" y="10" width="13.5" height="42" fill="#0a7d3c"/><rect x="18.5" y="10" width="13.5" height="42" fill="#fff"/><rect x="32" y="10" width="13.5" height="42" fill="#d21034"/><rect x="45.5" y="10" width="13.5" height="42" fill="#fff"/></g><path d="M6 40 A26 26 0 0 1 58 40 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 Z" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><path d="M32 40 V54 q0 4 -5 4" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <div><h1 id="brandTitle">Juaben Branch Elections — Tally</h1><small>NDC Constituency Election Committee</small></div>
+  </div>
+  <div class="tabbar no-print">
+    <button id="tab-enter" class="active" onclick="go('enter')">Enter Results</button>
+    <button id="tab-results" onclick="go('results')">Results &amp; Winners</button>
+    <button id="tab-setup" onclick="go('setup')">Setup</button>
+  </div>
+</header>
+<main id="main"></main>
+<div id="modalMount"></div>
+
+<script>
+// ============ PRELOADED JUABEN DATA (from the 2026 timetable) ============
+const AREAS=[
+ {a:"Achiase Asomeaso",b:["Achiase Methodist Primary School","Achiase Nurses' Quarters","Achiase M/A Primary School"]},
+ {a:"Achiase Odumase",b:["Achiase R/C Primary School","Achiase Post Office"]},
+ {a:"Wabiri Akronwi",b:["Wabiri R/C Primary School","Wabiri M/A JHS","Wawase M/A Primary School","Akronwi R/C Primary School"]},
+ {a:"Esaase",b:["Esaase KG School","Esaase Methodist JHS"]},
+ {a:"Peminase",b:["Peminase M/A JHS","Peminase Presby Primary School"]},
+ {a:"Adumasa Ahenbronum",b:["Adumasa R/C Primary School","Adumasa R/C JHS","Adumasa Chief's Palace"]},
+ {a:"Adumasa Krofofrom",b:["Adumasa Market","Adumasa CMB Shed","Adumasa M/A JHS"]},
+ {a:"Bomfa Ahenbronum",b:["Bomfa Post Office","Bomfa United Primary School"]},
+ {a:"Bomfa Penipa",b:["Bomfa M/A Primary School","Bomfa M/A JHS"]},
+ {a:"Nobewam",b:["Nobewam Hwere Anum Area Council","Nobewam M/A JHS A","Nobewam M/A JHS B","Nobewam M/A Primary School","Nobewam Presby Primary School","Nobewam Ebenezer Int. School"]},
+ {a:"New Koforidua",b:["New Koforidua R/C Primary School A","New Koforidua R/C Primary School B","New Koforidua Presby Primary School","New Koforidua CMB Shed"]},
+ {a:"Duampompo",b:["Duampompo M/A Primary School","Duampompo M/A JHS"]},
+ {a:"Boamadumase",b:["Boamadumase M/A JHS","Boamadumase M/A Primary School","Yeboakrom Day Care Centre","Wannaa Durbar Grounds","Bankroso M/A Primary School"]},
+ {a:"Kubease",b:["Kubease M/A Primary School A","Kubease M/A Primary School B","Kubease Forestry Quarters","Kubease M/A JHS","Sekyerekrom Day Care Centre"]},
+ {a:"Atia",b:["Atia M/A JHS","Atia Methodist Primary School","Atia Presby Church","Kotei Durbar Grounds","Apemso M/A Primary School"]},
+ {a:"Juaben Damang",b:["Juaben Anglican JHS","Juaben Anglican Church","Juaben Anglican Primary School","Juaben M/A 2 JHS A","Juaben M/A 2 JHS B","Juaben Old Court House No. 1","Juaben Old Court House No. 2","Juaben CMB Shed","Juaben R/C Primary School","Juaben Government Hospital"]},
+ {a:"Juaben Mmorontuo",b:["Juaben Methodist Church A","Juaben Methodist Church B","Juaben Slaughter House","Juaben Methodist KG School","Juaben Old Methodist Workshop","Juaben Islamic Primary School A","Juaben Islamic Primary School B","Juaben State Farm Pipe Ano","Juaben Habitat M/A Primary School"]},
+ {a:"Juaben Nkwantanan",b:["Juaben Methodist Primary School","Juaben M/A 1 Primary School","Juaben Methodist JHS","Juaben Queen Mother's Palace","Juaben Op. Kwaku Pensah's House","Juaben Kuapa Kokoo","Juaben Global Community Int. School"]},
+ {a:"Domakwai / Yaw Nkrumah",b:["Domakwai M/A Primary School 1","Domakwai M/A Primary School 2","Yaw Nkrumah M/A Primary School A","Yaw Nkrumah M/A Primary School B","Bomfa M/A JHS A","Bomfa M/A JHS B"]},
+ {a:"Ofoase Abetenim",b:["Ofoase Methodist Primary School","Abetenim M/A Primary School","Kokodie M/A Primary School","Odoyefe M/A Primary School"]},
+ {a:"Nkyerepoaso",b:["Nkyerepoaso M/A Primary School","Nkyerepoaso M/A JHS","Krofofrom M/A Primary School"]},
+];
+const DEFAULT_POSITIONS=["Branch Chairman","Secretary","Organiser","Treasurer","Women's Organiser","Youth Organiser","Communication Officer"];
+
+// ============ STATE ============
+const KEY='ndcJuabenTally_v1';
+let S=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}
+  return {title:"Juaben Constituency Branch Elections 2026",positions:[...DEFAULT_POSITIONS],results:{}};}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function allBranches(){const o=[];AREAS.forEach(g=>g.b.forEach(b=>o.push({area:g.a,branch:b})));return o;}
+function customBranches(){const o=[];Object.values(S.results).forEach(r=>{if(r._custom)o.push({area:r.area,branch:r.branch});});return o;}
+function bkey(area,branch){return area+' || '+branch;}
+function esc(s){return(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+document.getElementById('brandTitle').textContent='Juaben Branch Elections — Tally';
+
+// ============ NAV ============
+let CUR='enter';
+function go(v){CUR=v;['enter','results','setup'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('active',t===v));
+  if(v==='enter')renderEnter();if(v==='results')renderResults();if(v==='setup')renderSetup();}
+
+// ============ ENTER RESULTS ============
+function renderEnter(){
+  const m=document.getElementById('main');
+  let areaOpts=AREAS.map(g=>`<option value="${esc(g.a)}">${esc(g.a)}</option>`).join('');
+  m.innerHTML=`<h2 class="page">Enter Branch Result</h2>
+   <p class="sub">Pick the branch, attach the WhatsApp result photo, type the votes, and save. The app picks the winners.</p>
+   <div class="panel">
+     <div class="row">
+       <div><label>Electoral Area</label><select id="selArea" onchange="fillBranches()">${areaOpts}</select></div>
+       <div><label>Branch (polling station)</label><select id="selBranch" onchange="loadBranchForm()"></select></div>
+     </div>
+     <div id="branchForm"></div>
+   </div>`;
+  fillBranches();
+}
+function fillBranches(){
+  const area=document.getElementById('selArea').value;
+  const g=AREAS.find(x=>x.a===area)||{b:[]};
+  const sel=document.getElementById('selBranch');
+  sel.innerHTML=g.b.map(b=>{const done=S.results[bkey(area,b)]?' ✓':'';return `<option value="${esc(b)}">${esc(b)}${done}</option>`;}).join('');
+  loadBranchForm();
+}
+let CUR_PHOTO=null;
+function loadBranchForm(){
+  const area=document.getElementById('selArea').value, branch=document.getElementById('selBranch').value;
+  const ex=S.results[bkey(area,branch)];
+  CUR_PHOTO = ex?ex.photo:null;
+  const f=document.getElementById('branchForm');
+  let posHtml=S.positions.map((p,pi)=>{
+    const cands=(ex&&ex.races&&ex.races[p])?ex.races[p]:[{name:'',votes:''},{name:'',votes:''}];
+    return `<div class="pos-card" data-pos="${esc(p)}">
+      <h4>${esc(p)}</h4>
+      <div class="cands" id="cands-${pi}">${cands.map(c=>candRow(c)).join('')}</div>
+      <button class="link" onclick="addCand(${pi})">+ Add candidate</button>
+    </div>`;
+  }).join('');
+  f.innerHTML=`<hr style="border:none;border-top:1px solid var(--line);margin:14px 0">
+    <div class="row">
+      <div>
+        <label>Result Sheet Photo (from WhatsApp)</label>
+        <input type="file" accept="image/*" capture="environment" onchange="onPhoto(event)">
+        <img id="photoPrev" class="photo-prev" ${CUR_PHOTO?`src="${CUR_PHOTO}" style="display:block"`:''}>
+      </div>
+      <div>
+        <label>Status</label>
+        <div style="padding:8px 0">${ex?'<span class="pill done">Already reported — editing</span>':'<span class="pill pend">Not yet reported</span>'}</div>
+        <div class="note">Type each candidate's votes exactly as written on the signed sheet. Leave a row blank if not used. The highest votes wins automatically.</div>
+      </div>
+    </div>
+    <div style="margin-top:14px">${posHtml}</div>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn" onclick="saveBranch()">Save Branch Result</button>
+      ${ex?'<button class="btn red sm" onclick="deleteBranch()">Delete this result</button>':''}
+      <span class="sub" id="saveMsg" style="margin:0"></span>
+    </div>`;
+}
+function candRow(c){return `<div class="cand-row">
+  <input class="nm" placeholder="Candidate name" value="${esc(c.name||'')}">
+  <input class="vt" type="number" min="0" placeholder="Votes" value="${c.votes===''||c.votes==null?'':c.votes}">
+  <button class="link red" onclick="this.parentNode.remove()">✕</button></div>`;}
+function addCand(pi){document.getElementById('cands-'+pi).insertAdjacentHTML('beforeend',candRow({name:'',votes:''}));}
+function onPhoto(e){
+  const file=e.target.files[0]; if(!file)return;
+  const img=new Image(), rd=new FileReader();
+  rd.onload=()=>{img.onload=()=>{
+    const max=380, sc=Math.min(1,max/img.width), w=img.width*sc, h=img.height*sc;
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(img,0,0,w,h);
+    CUR_PHOTO=cv.toDataURL('image/jpeg',0.55);
+    const p=document.getElementById('photoPrev');p.src=CUR_PHOTO;p.style.display='block';
+  };img.src=rd.result;};
+  rd.readAsDataURL(file);
+}
+function saveBranch(){
+  const area=document.getElementById('selArea').value, branch=document.getElementById('selBranch').value;
+  const races={};
+  document.querySelectorAll('#branchForm .pos-card').forEach(card=>{
+    const pos=card.getAttribute('data-pos'), list=[];
+    card.querySelectorAll('.cand-row').forEach(r=>{
+      const nm=r.querySelector('.nm').value.trim(), vt=r.querySelector('.vt').value;
+      if(nm) list.push({name:nm,votes:vt===''?0:parseInt(vt,10)||0});
+    });
+    if(list.length) races[pos]=list;
+  });
+  if(!Object.keys(races).length){msg('Enter at least one candidate and votes.');return;}
+  S.results[bkey(area,branch)]={area,branch,photo:CUR_PHOTO||null,races,reportedAt:new Date().toISOString()};
+  save();msg('Saved ✓',true);fillBranches();
+  // re-select same branch
+  document.getElementById('selBranch').value=branch;
+}
+function deleteBranch(){
+  const area=document.getElementById('selArea').value, branch=document.getElementById('selBranch').value;
+  if(!confirm('Delete the saved result for this branch?'))return;
+  delete S.results[bkey(area,branch)];save();fillBranches();
+}
+function msg(t,ok){const e=document.getElementById('saveMsg');if(e){e.textContent=t;e.style.color=ok?'var(--green-d)':'var(--red)';}}
+
+// winner calc
+function winners(races){const out={};Object.entries(races).forEach(([pos,list])=>{
+  if(!list.length){out[pos]=null;return;}
+  const sorted=[...list].sort((a,b)=>b.votes-a.votes);
+  const top=sorted[0], tie=sorted.length>1&&sorted[1].votes===top.votes;
+  out[pos]={name:top.name,votes:top.votes,tie};});return out;}
+
+// ============ RESULTS & WINNERS ============
+function renderResults(){
+  const m=document.getElementById('main');
+  const total=allBranches().length, customCount=customBranches().length, totalAll=total+customCount;
+  const reported=Object.keys(S.results).length;
+  const pct=totalAll?Math.round(reported/totalAll*100):0;
+  let totVotes=0;Object.values(S.results).forEach(r=>Object.values(r.races).forEach(l=>l.forEach(c=>totVotes+=c.votes)));
+  // area completion
+  const areaStat=AREAS.map(g=>{const done=g.b.filter(b=>S.results[bkey(g.a,b)]).length;return{a:g.a,done,tot:g.b.length};});
+  m.innerHTML=`<h2 class="page">Results &amp; Winners</h2>
+   <p class="sub">Live tally for ${esc(S.title)}</p>
+   <div class="toolbar no-print">
+     <input id="rsearch" placeholder="Search branch or candidate…" style="max-width:280px" oninput="renderList()">
+     <button class="btn sec sm" onclick="window.print()">🖨 Print report</button>
+     <button class="btn sec sm" onclick="exportCSV()">⬇ Export CSV</button>
+     <button class="btn sec sm" onclick="exportJSON()">⬇ Backup (JSON)</button>
+     <label class="btn gold sm" style="display:inline-block;cursor:pointer">⬆ Restore<input type="file" accept="application/json" style="display:none" onchange="importJSON(event)"></label>
+   </div>
+   <div class="panel">
+     <span class="stat"><div class="n">${reported}</div><div class="l">Branches Reported</div></span>
+     <span class="stat red"><div class="n">${totalAll-reported}</div><div class="l">Still Pending</div></span>
+     <span class="stat"><div class="n">${totalAll}</div><div class="l">Total Branches</div></span>
+     <span class="stat"><div class="n">${pct}%</div><div class="l">Complete</div></span>
+     <span class="stat"><div class="n">${totVotes}</div><div class="l">Total Votes Cast</div></span>
+     <div class="prog"><i style="width:${pct}%"></i></div>
+     <details><summary style="cursor:pointer;font-weight:700;color:var(--green-d)">Completion by electoral area</summary>
+       <table style="margin-top:8px"><tr><th>Electoral Area</th><th>Reported</th><th>Status</th></tr>
+       ${areaStat.map(s=>`<tr><td>${esc(s.a)}</td><td>${s.done} / ${s.tot}</td>
+         <td>${s.done===s.tot?'<span class="pill done">Complete</span>':`<span class="pill pend">${s.tot-s.done} left</span>`}</td></tr>`).join('')}
+       </table></details>
+   </div>
+   <div class="panel"><div id="resList"></div></div>`;
+  renderList();
+}
+function renderList(){
+  const q=(document.getElementById('rsearch')?.value||'').toLowerCase();
+  const el=document.getElementById('resList');
+  let items=Object.entries(S.results).map(([k,r])=>({k,...r}));
+  if(q)items=items.filter(r=>{
+    if(r.branch.toLowerCase().includes(q)||r.area.toLowerCase().includes(q))return true;
+    return Object.values(r.races).some(l=>l.some(c=>c.name.toLowerCase().includes(q)));
+  });
+  if(!items.length){el.innerHTML='<div class="sub" style="text-align:center;padding:24px">No results yet. Go to “Enter Results” to add the first branch.</div>';return;}
+  items.sort((a,b)=>a.area.localeCompare(b.area)||a.branch.localeCompare(b.branch));
+  let cur='';let html='';
+  items.forEach(r=>{
+    if(r.area!==cur){cur=r.area;html+=`<div class="areahdr">${esc(cur)}</div>`;}
+    const w=winners(r.races);
+    const winStr=Object.entries(w).map(([pos,info])=>info?`<span class="tag">${esc(pos)}: <b>${esc(info.name)}</b> (${info.votes})${info.tie?' ⚠TIE':''}</span>`:'').join('');
+    html+=`<div style="border-bottom:1px solid var(--line);padding:10px 0">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+        <b>${esc(r.branch)}</b>
+        <span class="no-print"><button class="link" onclick='viewBranch("${r.k.replace(/"/g,'&quot;')}")'>View</button>
+        <button class="link" onclick='editBranch("${r.k.replace(/"/g,'&quot;')}")'>Edit</button></span>
+      </div>
+      <div style="margin-top:6px">${winStr||'<span class="sub">No winners recorded</span>'}</div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+function viewBranch(k){
+  const r=S.results[k];if(!r)return;const w=winners(r.races);
+  const races=Object.entries(r.races).map(([pos,list])=>{
+    const sorted=[...list].sort((a,b)=>b.votes-a.votes);
+    return `<div class="pos-card"><h4>${esc(pos)}</h4><table>
+      ${sorted.map((c,i)=>`<tr><td>${esc(c.name)}</td><td style="text-align:right">${c.votes}</td>
+        <td style="width:70px;text-align:right">${i===0?(w[pos].tie?'<span class="tie">TIE</span>':'<span class="win">WINNER</span>'):''}</td></tr>`).join('')}
+    </table></div>`;}).join('');
+  document.getElementById('modalMount').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3 style="margin:0 0 2px">${esc(r.branch)}</h3><p class="sub">${esc(r.area)} · reported ${new Date(r.reportedAt).toLocaleString('en-GB')}</p>
+    ${r.photo?`<img src="${r.photo}" class="photo-prev" style="display:block;max-height:300px">`:'<div class="sub">No photo attached.</div>'}
+    <div style="margin-top:12px">${races}</div>
+    <div class="toolbar" style="justify-content:flex-end;margin-top:8px"><button class="btn sec sm" onclick="closeModal()">Close</button></div>
+  </div></div>`;
+}
+function editBranch(k){const r=S.results[k];if(!r)return;go('enter');
+  setTimeout(()=>{document.getElementById('selArea').value=r.area;fillBranches();document.getElementById('selBranch').value=r.branch;loadBranchForm();},30);}
+function closeModal(){document.getElementById('modalMount').innerHTML='';}
+
+// ============ SETUP ============
+function renderSetup(){
+  const m=document.getElementById('main');
+  m.innerHTML=`<h2 class="page">Setup</h2><p class="sub">Adjust the election title, the positions being contested, and add any extra branch.</p>
+   <div class="panel">
+     <label>Election Title</label>
+     <input id="setTitle" value="${esc(S.title)}">
+     <button class="btn sm" style="margin-top:8px" onclick="S.title=document.getElementById('setTitle').value;save();renderSetup()">Save Title</button>
+   </div>
+   <div class="panel">
+     <h3 style="margin:0 0 6px">Positions Contested at Each Branch</h3>
+     <p class="sub">These appear on every branch entry form. Remove any you don't need.</p>
+     <div id="posList">${S.positions.map((p,i)=>`<span class="tag" style="font-size:13px;padding:5px 10px">${esc(p)} <button class="link red" style="font-size:12px" onclick="rmPos(${i})">✕</button></span>`).join('')}</div>
+     <div class="row" style="margin-top:10px"><div><input id="newPos" placeholder="Add a position e.g. Deputy Organiser"></div>
+       <div style="flex:0 0 auto"><button class="btn sm" onclick="addPos()">Add Position</button></div></div>
+   </div>
+   <div class="panel">
+     <h3 style="margin:0 0 6px">Add an Extra Branch</h3>
+     <p class="sub">All ${allBranches().length} branches from the official timetable are already loaded. Use this only to add one that's missing.</p>
+     <div class="row"><div><label>Electoral Area</label><input id="cbArea" placeholder="Electoral area name"></div>
+       <div><label>Branch / Polling Station</label><input id="cbBranch" placeholder="Branch name"></div></div>
+     <button class="btn sm" style="margin-top:10px" onclick="addCustomBranch()">Add Branch</button>
+   </div>
+   <div class="panel">
+     <h3 style="margin:0 0 6px">Danger Zone</h3>
+     <button class="btn red sm" onclick="resetAll()">Clear ALL entered results</button>
+   </div>`;
+}
+function rmPos(i){if(!confirm('Remove this position?'))return;S.positions.splice(i,1);save();renderSetup();}
+function addPos(){const v=document.getElementById('newPos').value.trim();if(!v)return;if(!S.positions.includes(v))S.positions.push(v);save();renderSetup();}
+function addCustomBranch(){
+  const a=document.getElementById('cbArea').value.trim(), b=document.getElementById('cbBranch').value.trim();
+  if(!a||!b){alert('Enter both area and branch.');return;}
+  let g=AREAS.find(x=>x.a.toLowerCase()===a.toLowerCase());
+  if(g){if(!g.b.includes(b))g.b.push(b);} else AREAS.push({a,b:[b]});
+  alert('Branch added. You can now enter its result.');go('enter');
+}
+function resetAll(){if(!confirm('This deletes every entered result. Are you sure?'))return;
+  if(!confirm('Really clear everything? This cannot be undone.'))return;S.results={};save();renderResults();go('results');}
+
+// ============ EXPORT ============
+function exportCSV(){
+  let rows=[['Electoral Area','Branch','Position','Candidate','Votes','Winner']];
+  Object.values(S.results).forEach(r=>{const w=winners(r.races);
+    Object.entries(r.races).forEach(([pos,list])=>{
+      [...list].sort((a,b)=>b.votes-a.votes).forEach(c=>{
+        const isWin=w[pos]&&w[pos].name===c.name&&!w[pos].tie;
+        rows.push([r.area,r.branch,pos,c.name,c.votes,isWin?'WINNER':(w[pos]&&w[pos].tie&&w[pos].votes===c.votes?'TIE':'')]);
+      });});});
+  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  dl(new Blob([csv],{type:'text/csv'}),'Juaben_Election_Results.csv');
+}
+function exportJSON(){dl(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),'Juaben_Tally_Backup.json');}
+function importJSON(e){const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.results){S=d;save();alert('Backup restored.');go('results');}else alert('Not a valid backup file.');}catch(err){alert('Could not read file.');}};
+  rd.readAsText(f);}
+function dl(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+
+go('enter');
+</script>
+</body>
+</html>
